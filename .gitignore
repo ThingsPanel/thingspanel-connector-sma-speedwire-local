@@ -1,0 +1,17 @@
+.DS_Store
+.env
+*.test
+/dsmr-local
+/coverage.out
+__pycache__/
+*.pyc
+
+/thingspanel-connector-volkszaehler-ws
+
+/thingspanel-connector-edimax-local
+
+/thingspanel-connector-indevolt-local
+
+/thingspanel-connector-danfoss-tlx-local
+
+/thingspanel-connector-sma-speedwire-local

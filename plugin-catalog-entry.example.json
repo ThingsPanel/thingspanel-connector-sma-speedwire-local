@@ -1,0 +1,40 @@
+{
+  "id": "sma-speedwire-local",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "SMA Energy Meter and SHM passive Speedwire telemetry",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=sma-speedwire-local",
+    "CONNECTOR_INSTANCE_ID=sma-speedwire-local-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883",
+    "SMA_SPEEDWIRE_ALLOWED_CIDRS=192.0.2.10/32",
+    "SMA_SPEEDWIRE_INTERFACE=eth0"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "sma-speedwire-local",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "sma-speedwire-local",
+      "service_type": 2,
+      "description": "SMA Energy Meter and SHM passive Speedwire telemetry",
+      "config": {
+        "sub_topic_prefix": "plugin/sma-speedwire-local/",
+        "http_address": "{alias}:{http_port}"
+      }
+    },
+    "network_alias": "sma-speedwire-local"
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}
