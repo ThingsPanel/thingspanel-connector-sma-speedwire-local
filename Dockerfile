@@ -8,6 +8,7 @@ FROM alpine:3.20
 RUN apk add --no-cache ca-certificates && adduser -D -H -u 10001 app
 COPY --from=build /out/app /app
 COPY licenses /licenses
+COPY LICENSE LICENSE_SCOPE.md NOTICE /licenses/
 COPY --from=build /usr/local/go/LICENSE /licenses/go-stdlib-LICENSE.txt
 COPY --from=build /usr/local/go/PATENTS /licenses/go-stdlib-PATENTS.txt
 USER 10001

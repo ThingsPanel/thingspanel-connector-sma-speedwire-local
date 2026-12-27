@@ -1,0 +1,3 @@
+# License scope
+
+ThingsPanel-owned first-party implementation of the TP-819-v2 P046 free base, limited to the currently implemented passive Energy Meter and Sunny Home Manager 2.0 0x6069 UDP only (2/4; excludes active hybrid and inverter), is licensed under Apache-2.0 by the project rights holder. This grant excludes third-party material, separately licensed SDK/dependencies, vendor documents, paid/frozen features, and unimplemented or unsupported functionality. All applicable third-party licenses and notices remain in licenses/. This is a source license only, not device access permission, hardware certification, market publication, or a grant of vendor rights.
