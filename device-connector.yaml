@@ -4,9 +4,9 @@ metadata:
   name: sma-speedwire-local
   displayName: "SMA Speedwire 被动电表（只读）"
   connectorKey: sma-speedwire-local
-  version: "1.0.0"
+  version: "1.0.1"
 spec:
-  image: registry.example.com/thingspanel/thingspanel-connector-sma-speedwire-local:1.0.0
+  image: registry.example.com/thingspanel/thingspanel-connector-sma-speedwire-local:1.0.1
   httpPort: 9001
   healthCheckPath: /health
   mqttTopicPrefix: "plugin/sma-speedwire-local/"
@@ -17,8 +17,8 @@ spec:
   envVars:
     LOG_LEVEL: "info"
     SERVICE_SYNC_INTERVAL: "60s"
-    SMA_SPEEDWIRE_ALLOWED_CIDRS: "192.0.2.10/32"
-    SMA_SPEEDWIRE_INTERFACE: "eth0"
+    SMA_SPEEDWIRE_ALLOWED_CIDRS: ""
+    SMA_SPEEDWIRE_INTERFACE: ""
   resources:
     cpuRequest: "100m"
     memoryRequest: "64Mi"

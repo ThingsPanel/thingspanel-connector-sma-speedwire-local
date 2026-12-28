@@ -1,6 +1,6 @@
 {
   "id": "sma-speedwire-local",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "service",
   "description": "SMA Speedwire passive local Energy Meter and Home Manager 2.0 (read-only)",
   "image_id": "__IMAGE_ID__",
@@ -12,9 +12,7 @@
     "CONNECTOR_INSTANCE_ID=sma-speedwire-local-1",
     "THINGSPANEL_BACKEND_URL=http://backend:9999",
     "TP_MQTT_BROKER=tcp://mosquitto:1883",
-    "SMA_SPEEDWIRE_ALLOWED_CIDRS=172.31.219.240/32",
-    "SERVICE_SYNC_INTERVAL=5s",
-    "SMA_SPEEDWIRE_INTERFACE=eth0"
+    "SERVICE_SYNC_INTERVAL=5s"
   ],
   "health": {
     "port": 9001,
@@ -37,5 +35,19 @@
   },
   "identity": {
     "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  },
+  "env_user": {
+    "SMA_SPEEDWIRE_ALLOWED_CIDRS": {
+      "required": true,
+      "secret": false,
+      "description": "Operator-approved exact device/API CIDRs, comma separated; /0 forbidden; no management/metadata networks. Explicit value required.",
+      "pattern": "[0-9A-Fa-f:.]+/(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-8])(?: *, *[0-9A-Fa-f:.]+/(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-8]))*"
+    },
+    "SMA_SPEEDWIRE_INTERFACE": {
+      "required": true,
+      "secret": false,
+      "description": "Explicit approved up multicast network interface; passive only; no default.",
+      "pattern": "[A-Za-z0-9_.:-]{1,15}"
+    }
   }
 }
